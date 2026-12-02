@@ -10,13 +10,12 @@ The bot that buys and burns **$TORII** on Robinhood Chain. It is open source so 
 | Chain | Robinhood Chain (chain id 4663) |
 | Runs on | Cloudflare Workers (hourly cron) |
 
-Live status: https://torii-autoburn.gkocabas12.workers.dev/status
-All burns: https://usetorii.trade/burn
+Live status & all burns: https://usetorii.trade/burn
 
 ## How it works
 
 1. A share of creator fees (**1/3**) is sent to the burn bot wallet.
-2. At the scheduled hours (06:00, 12:00, 18:00 UTC) the bot checks its ETH balance.
+2. At the scheduled hours 03:00 and 15:00 UTCthe bot checks its ETH balance.
 3. If it has at least `MIN_BURN_ETH`, it buys $TORII on the Pons curve and sends it **straight to the dead address** (the buy's recipient is `0x…dEaD`, so the tokens never sit in a wallet).
 4. Before sending, it simulates the trade and refuses to go through if slippage is above the limit.
 5. The amount burned is measured from the dead address balance before and after, not guessed.
